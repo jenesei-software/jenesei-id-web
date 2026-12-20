@@ -39,11 +39,19 @@ export default defineConfig(() => {
     },
   };
 
+  const appleTouchSize = 180;
   const sizesBackgroundTransparent = [
-    57, 64, 72, 76, 114, 120, 144, 152, 180, 192, 256, 384, 512,
+    57, 64, 72, 76, 114, 120, 144, 152, 192, 256, 384, 512,
   ];
-  const sizesBackgroundWhite: number[] = [];
   const sizesFavicon = [64];
+  const backgroundIcons = [
+    {
+      sizes: [appleTouchSize],
+      background: VITE_DEFAULT_THEME_COLOR || "#ffffff",
+      suffix: "",
+      includeInManifest: false,
+    },
+  ];
 
   const require = createRequire(import.meta.url);
   const pkg = require("./package.json") as { version: string };
@@ -90,7 +98,8 @@ export default defineConfig(() => {
         pathOutputDirectory: path.resolve(__dirname, "public/icons"),
         prefix: "icon",
         sizesBackgroundTransparent: sizesBackgroundTransparent,
-        sizesBackgroundWhite: sizesBackgroundWhite,
+        sizesBackgroundWhite: [],
+        backgroundIcons: backgroundIcons,
         sizesFavicon: sizesFavicon,
         faviconFileName: "icon-64x64-favicon.ico",
       }),
@@ -102,15 +111,7 @@ export default defineConfig(() => {
           data: {
             title: VITE_DEFAULT_NAMESHORT,
             robotsMeta: robotsMode[environment].meta,
-            icon57: `/icons/icon-57x57.png`,
-            icon72: `/icons/icon-72x72.png`,
-            icon76: `/icons/icon-76x76.png`,
-            icon114: `/icons/icon-114x114.png`,
-            icon120: `/icons/icon-120x120.png`,
-            icon144: `/icons/icon-144x144.png`,
-            icon152: `/icons/icon-152x152.png`,
             icon180: `/icons/icon-180x180.png`,
-
             icon64Fav: `/icons/icon-64x64-favicon.ico`,
           },
         },
@@ -158,8 +159,11 @@ export default defineConfig(() => {
             prefix: "icon",
             sizesBackgroundWhite: [],
             sizesBackgroundTransparent: sizesBackgroundTransparent,
+            backgroundIcons: backgroundIcons,
             sizesFavicon: sizesFavicon,
             faviconFileName: "icon-64x64-favicon.ico",
+            maskableFromSize: 192,
+            faviconInManifest: false,
           }),
         },
       }),
