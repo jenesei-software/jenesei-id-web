@@ -42,7 +42,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.2.5",
-    "@jenesei-software/jenesei-plugin-vite": "^3.0.0",
+    "@jenesei-software/jenesei-plugin-vite": "3.1.0",
     "@tanstack/react-query-devtools": "^5.62.10",
     "@tanstack/react-router-devtools": "^1.120.5",
     "@types/leo-profanity": "^1.5.4",
